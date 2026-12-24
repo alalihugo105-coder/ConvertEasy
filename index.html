@@ -3,142 +3,311 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#635bdb">
-<title>ConvertEasy — Convertisseur universel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11152b">
+<title>ConvertEasy 3.0</title>
 <style>
+:root{
+ --bg:#f4f5fb;--card:#fff;--text:#171a2e;--muted:#85899e;
+ --primary:#7357f5;--primary2:#9b72ff;--border:#e9eaf2;
+ --shadow:0 8px 28px #24264a0c
+}
+body.dark{
+ --bg:#101326;--card:#1b2038;--text:#f4f5ff;--muted:#a2a8c0;
+ --border:#303650;--shadow:0 8px 28px #0003
+}
 *{box-sizing:border-box}
-:root{--bg:#f5f6fc;--card:#fff;--text:#20223a;--muted:#85899d;--primary:#635bdb;--border:#e9eaf2}
-body.dark{--bg:#141521;--card:#202234;--text:#f5f5ff;--muted:#a3a5bb;--border:#36384d}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:.2s}
-header{padding:25px 20px;background:var(--card);border-bottom:1px solid var(--border)}
-.top{max-width:950px;margin:auto;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:800;color:var(--primary)}
-.logo span{color:var(--text)}
-.iconbtn{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:12px;padding:11px;font-size:19px}
-main{max-width:950px;margin:35px auto;padding:0 18px}
-.intro{text-align:center;margin-bottom:30px}
-.intro h1{font-size:32px;margin:0 0 10px}
-.intro p{color:var(--muted)}
-.layout{display:grid;grid-template-columns:1fr 1.5fr;gap:20px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px}
-h2{font-size:18px;margin:0 0 18px}
-.categories{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cat{padding:14px 8px;border:1px solid var(--border);background:var(--bg);border-radius:13px;color:var(--text);font-size:14px;text-align:center}
-.cat.active{border:2px solid var(--primary);background:#635bdb12;color:var(--primary);font-weight:bold}
-label{display:block;font-size:13px;color:var(--muted);margin:17px 0 8px}
-input,select{width:100%;padding:15px;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:12px;font-size:16px;outline:none}
-input:focus,select:focus{border-color:var(--primary)}
-.units{display:grid;grid-template-columns:1fr 48px 1fr;gap:9px;align-items:end}
-.swap{height:48px;border:0;border-radius:12px;background:#635bdb18;color:var(--primary);font-size:23px}
-.result{margin-top:22px;background:#635bdb12;border-radius:16px;padding:20px}
-.result small{color:var(--muted)}
-.result strong{display:block;font-size:27px;color:var(--primary);margin-top:8px;overflow-wrap:anywhere}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:.2s}
+button,input,select{font:inherit}
 button{cursor:pointer}
-.clear{background:none;border:0;color:var(--primary);padding:10px 0}
-.history{margin-top:20px}
-.history p{padding:12px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--muted)}
-footer{text-align:center;color:var(--muted);padding:35px 10px;font-size:12px}
-@media(max-width:650px){.layout{grid-template-columns:1fr}.intro h1{font-size:26px}main{margin-top:25px}.categories{grid-template-columns:repeat(4,1fr)}.cat{font-size:12px;padding:12px 3px}}
+.app{max-width:760px;margin:auto;padding:22px 18px 105px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.logo{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:850}
+.logo-icon{background:linear-gradient(135deg,var(--primary),var(--primary2));color:white;padding:10px;border-radius:14px}
+.round{width:42px;height:42px;border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--text);font-size:19px}
+h1{font-size:29px;margin:10px 0 7px;letter-spacing:-1px}
+.subtitle{color:var(--muted);margin:0 0 22px}
+.hero{background:linear-gradient(130deg,#6548e9,#a36bfa);color:white;padding:24px;border-radius:25px;margin-bottom:23px;box-shadow:0 12px 30px #7957e633}
+.hero small{opacity:.8;font-weight:600}
+.hero h2{font-size:25px;margin:10px 0}
+.hero p{opacity:.85;margin:0}
+.section-title{font-size:17px;font-weight:800;margin:25px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile,.panel,.stat{background:var(--card);border:1px solid var(--border);border-radius:19px;padding:17px;box-shadow:var(--shadow)}
+.tile{color:var(--text);text-align:left;min-height:110px}
+.tile .emoji{font-size:25px;display:block;margin-bottom:12px}
+.tile b{display:block;font-size:14px}
+.tile span:last-child{font-size:12px;color:var(--muted)}
+.panel{margin-bottom:14px}
+.field-label{display:block;font-size:13px;font-weight:700;margin:14px 0 8px}
+input,select{width:100%;padding:14px;border:1px solid var(--border);border-radius:13px;background:var(--bg);color:var(--text);outline:none}
+input:focus,select:focus{border-color:var(--primary)}
+.swap{display:block;margin:12px auto;border:0;border-radius:50%;width:43px;height:43px;background:#eee9ff;color:var(--primary);font-size:22px}
+.result{background:linear-gradient(130deg,#6548e9,#a36bfa);color:white;border-radius:18px;padding:19px;margin-top:16px}
+.result small{opacity:.8}
+.result strong{display:block;font-size:29px;margin-top:6px;overflow-wrap:anywhere}
+.primary{border:0;background:var(--primary);color:white;padding:14px 18px;border-radius:13px;font-weight:750;width:100%;margin-top:14px}
+.secondary{border:1px solid var(--border);background:var(--card);color:var(--text);padding:11px 14px;border-radius:12px}
+.row{display:flex;gap:10px;align-items:center}
+.row>*{flex:1;min-width:0}
+.list-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--border)}
+.list-item:last-child{border:0}
+.muted{color:var(--muted);font-size:13px}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);display:flex;justify-content:center;z-index:5;padding:9px 5px calc(9px + env(safe-area-inset-bottom))}
+.tabbar{display:flex;width:min(760px,100%);justify-content:space-around}
+.tab{border:0;background:none;color:var(--muted);font-size:11px;font-weight:650;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 10px}
+.tab span{font-size:21px}
+.tab.active{color:var(--primary)}
+.page{display:none}.page.active{display:block}
+.pill{display:inline-block;background:#eee9ff;color:#684ce5;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.empty{text-align:center;padding:30px 12px;color:var(--muted)}
+.keypad{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:15px}
+.key{padding:17px 5px;border:1px solid var(--border);border-radius:13px;background:var(--card);color:var(--text);font-size:18px}
+.setting{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid var(--border)}
+a{color:var(--primary)}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
+<div class="app">
 <header>
-<div class="top">
-<div class="logo">Convert<span>Easy.</span></div>
-<button class="iconbtn" onclick="toggleTheme()" id="theme">🌙</button>
-</div>
+ <div class="logo"><span class="logo-icon">⇄</span> ConvertEasy</div>
+ <button class="round" onclick="toggleTheme()" aria-label="Changer le thème">☾</button>
 </header>
+
 <main>
-<div class="intro">
-<h1>Convert anything.</h1>
-<p>Toutes tes conversions, simplement et gratuitement.</p>
-</div>
-<div class="layout">
-<section class="card">
-<h2>Catégories</h2>
-<div class="categories" id="categories"></div>
+<section id="home" class="page active">
+ <div class="hero">
+  <small>TON OUTIL DU QUOTIDIEN</small>
+  <h2>Tout convertir,<br>en toute simplicité.</h2>
+  <p>Des conversions rapides et précises.</p>
+ </div>
+ <h1>Bonjour 👋</h1>
+ <p class="subtitle">Que souhaites-tu faire aujourd'hui ?</p>
+ <div class="grid">
+  <button class="tile" onclick="openConverter('Longueur')"><span class="emoji">📏</span><b>Longueur</b><span>m, km, cm…</span></button>
+  <button class="tile" onclick="openConverter('Masse')"><span class="emoji">⚖️</span><b>Masse</b><span>kg, g, tonnes…</span></button>
+  <button class="tile" onclick="openConverter('Température')"><span class="emoji">🌡️</span><b>Température</b><span>°C, °F, K</span></button>
+  <button class="tile" onclick="openConverter('Devises')"><span class="emoji">💶</span><b>Devises</b><span>€, $, £…</span></button>
+  <button class="tile" onclick="openConverter('Volume')"><span class="emoji">🧪</span><b>Volume</b><span>L, mL, m³…</span></button>
+  <button class="tile" onclick="openConverter('Vitesse')"><span class="emoji">🚀</span><b>Vitesse</b><span>km/h, m/s…</span></button>
+ </div>
+ <h3 class="section-title">Tes derniers calculs</h3>
+ <div class="panel" id="homeHistory"></div>
 </section>
-<section class="card">
-<h2>Convertisseur</h2>
-<label>Valeur à convertir</label>
-<input id="value" type="number" value="1" step="any">
-<div class="units">
-<div><label>De</label><select id="from"></select></div>
-<button class="swap" onclick="swap()">⇄</button>
-<div><label>Vers</label><select id="to"></select></div>
-</div>
-<div class="result">
-<small>Résultat de la conversion</small>
-<strong id="result">100 cm</strong>
-</div>
+
+<section id="convert" class="page">
+ <h1>Convertisseur</h1>
+ <p class="subtitle">Choisis une catégorie et tes unités.</p>
+ <div class="panel">
+  <label class="field-label">Catégorie</label>
+  <select id="category" onchange="updateUnits()"></select>
+  <label class="field-label">Valeur à convertir</label>
+  <input id="amount" type="number" value="1" step="any" oninput="calculate()">
+  <div class="row">
+   <div><label class="field-label">De</label><select id="from" onchange="calculate()"></select></div>
+   <div><label class="field-label">Vers</label><select id="to" onchange="calculate()"></select></div>
+  </div>
+  <button class="swap" onclick="swapUnits()" aria-label="Inverser les unités">⇅</button>
+  <div class="result"><small>RÉSULTAT</small><strong id="result">—</strong><small id="resultDetail"></small></div>
+  <button class="primary" onclick="saveConversion()">☆ Ajouter aux favoris</button>
+  <p class="muted" id="rateInfo"></p>
+ </div>
+ <button class="secondary" onclick="addCurrentHistory()">Ajouter à l'historique</button>
 </section>
-</div>
-<section class="card history">
-<h2>Historique récent</h2>
-<div id="history"><p>Tes conversions apparaîtront ici.</p></div>
-<button class="clear" onclick="clearHistory()">Effacer l'historique</button>
+
+<section id="calculator" class="page">
+ <h1>Calculatrice</h1>
+ <p class="subtitle">Effectue tes calculs rapidement.</p>
+ <div class="panel">
+  <input id="calcDisplay" value="0" readonly style="text-align:right;font-size:28px;font-weight:750">
+  <div class="keypad">
+   <button class="key" onclick="calcClear()">AC</button>
+   <button class="key" onclick="calcAdd('(')">(</button>
+   <button class="key" onclick="calcAdd(')')">)</button>
+   <button class="key" onclick="calcAdd('/')">÷</button>
+   <button class="key" onclick="calcAdd('7')">7</button>
+   <button class="key" onclick="calcAdd('8')">8</button>
+   <button class="key" onclick="calcAdd('9')">9</button>
+   <button class="key" onclick="calcAdd('*')">×</button>
+   <button class="key" onclick="calcAdd('4')">4</button>
+   <button class="key" onclick="calcAdd('5')">5</button>
+   <button class="key" onclick="calcAdd('6')">6</button>
+   <button class="key" onclick="calcAdd('-')">−</button>
+   <button class="key" onclick="calcAdd('1')">1</button>
+   <button class="key" onclick="calcAdd('2')">2</button>
+   <button class="key" onclick="calcAdd('3')">3</button>
+   <button class="key" onclick="calcAdd('+')">+</button>
+   <button class="key" onclick="calcAdd('0')">0</button>
+   <button class="key" onclick="calcAdd('.')">.</button>
+   <button class="key" onclick="calcBack()">⌫</button>
+   <button class="key" onclick="calcResult()">=</button>
+  </div>
+ </div>
+</section>
+
+<section id="favorites" class="page">
+ <h1>Favoris ⭐</h1>
+ <p class="subtitle">Tes conversions enregistrées.</p>
+ <div class="panel" id="favoriteList"></div>
+</section>
+
+<section id="history" class="page">
+ <h1>Historique 🕘</h1>
+ <p class="subtitle">Retrouve tes dernières conversions.</p>
+ <div class="panel" id="historyList"></div>
+ <button class="secondary" onclick="clearHistory()">Effacer l'historique</button>
+</section>
+
+<section id="settings" class="page">
+ <h1>Paramètres ⚙️</h1>
+ <p class="subtitle">Personnalise ton application.</p>
+ <div class="panel">
+  <div class="setting"><div><b>Mode sombre</b><div class="muted">Une interface plus sombre</div></div><input id="darkToggle" type="checkbox" style="width:24px" onchange="toggleTheme(this.checked)"></div>
+  <div class="setting"><div><b>Version</b><div class="muted">ConvertEasy 3.0</div></div><span class="pill">À jour</span></div>
+  <div class="setting"><div><b>Conversions</b><div class="muted">Unités et devises</div></div><span>⇄</span></div>
+ </div>
+ <p class="muted">Les conversions de devises utilisent un taux indicatif récupéré en ligne. Les résultats peuvent varier selon le fournisseur.</p>
 </section>
 </main>
-<footer>ConvertEasy © 2026 · Gratuit et open source</footer>
+</div>
+
+<nav class="tabs">
+ <div class="tabbar">
+  <button class="tab active" data-page="home" onclick="showPage('home')"><span>⌂</span>Accueil</button>
+  <button class="tab" data-page="convert" onclick="showPage('convert')"><span>⇄</span>Convertir</button>
+  <button class="tab" data-page="calculator" onclick="showPage('calculator')"><span>＋</span>Calcul</button>
+  <button class="tab" data-page="favorites" onclick="showPage('favorites')"><span>☆</span>Favoris</button>
+  <button class="tab" data-page="settings" onclick="showPage('settings')"><span>⚙</span>Réglages</button>
+ </div>
+</nav>
+
 <script>
-const data={
-"Longueur":{icon:"📏",units:{"Mètre (m)":1,"Kilomètre (km)":1000,"Centimètre (cm)":.01,"Millimètre (mm)":.001,"Mile":1609.344,"Pied (ft)":.3048,"Pouce (in)":.0254}},
-"Poids":{icon:"⚖️",units:{"Kilogramme (kg)":1,"Gramme (g)":.001,"Milligramme (mg)":.000001,"Tonne (t)":1000,"Livre (lb)":.45359237,"Once (oz)":.0283495}},
-"Température":{icon:"🌡️",units:{"Celsius (°C)":1,"Fahrenheit (°F)":2,"Kelvin (K)":3}},
-"Temps":{icon:"⏱️",units:{"Seconde (s)":1,"Minute (min)":60,"Heure (h)":3600,"Jour":86400,"Semaine":604800}},
-"Volume":{icon:"💧",units:{"Litre (L)":1,"Millilitre (mL)":.001,"Mètre cube (m³)":1000,"Gallon US":3.78541}},
-"Vitesse":{icon:"🚀",units:{"m/s":1,"km/h":1/3.6,"mph":.44704,"Nœud":.514444}},
-"Surface":{icon:"📐",units:{"m²":1,"km²":1000000,"cm²":.0001,"Hectare":10000,"Acre":4046.856}},
-"Données":{icon:"💾",units:{"Octet (B)":1,"Ko":1000,"Mo":1000000,"Go":1000000000,"To":1000000000000}}
+const units={
+"Longueur":{"Millimètre (mm)":.001,"Centimètre (cm)":.01,"Mètre (m)":1,"Kilomètre (km)":1000,"Pouce (in)":.0254,"Pied (ft)":.3048,"Yard (yd)":.9144,"Mile":1609.344},
+"Masse":{"Milligramme (mg)":.000001,"Gramme (g)":.001,"Kilogramme (kg)":1,"Tonne (t)":1000,"Livre (lb)":.45359237,"Once (oz)":.0283495},
+"Volume":{"Millilitre (mL)":.001,"Centilitre (cL)":.01,"Litre (L)":1,"Mètre cube (m³)":1000,"Gallon US":3.78541},
+"Vitesse":{"m/s":1,"km/h":1/3.6,"mph":.44704,"Nœud":.514444},
+"Surface":{"m²":1,"km²":1000000,"cm²":.0001,"Hectare":10000,"Acre":4046.856},
+"Temps":{"Seconde":1,"Minute":60,"Heure":3600,"Jour":86400,"Semaine":604800},
+"Énergie":{"Joule (J)":1,"Kilojoule (kJ)":1000,"Calorie (cal)":4.184,"Kilocalorie (kcal)":4184,"Kilowattheure (kWh)":3600000},
+"Puissance":{"Watt (W)":1,"Kilowatt (kW)":1000,"Cheval-vapeur (ch)":735.499},
+"Pression":{"Pascal (Pa)":1,"Kilopascal (kPa)":1000,"Bar":100000,"Atmosphère (atm)":101325,"PSI":6894.76},
+"Fréquence":{"Hertz (Hz)":1,"Kilohertz (kHz)":1000,"Mégahertz (MHz)":1000000,"Gigahertz (GHz)":1000000000},
+"Données":{"Octet (B)":1,"Ko":1000,"Mo":1000000,"Go":1000000000,"To":1000000000000}
 };
-let category="Longueur",history=[];
-const $=id=>document.getElementById(id);
-function renderCategories(){
-$("categories").innerHTML=Object.entries(data).map(([name,d])=>
-`<button class="cat ${name===category?'active':''}" onclick="setCategory('${name}')">${d.icon}<br>${name}</button>`).join("");
+const currencies=["EUR","USD","GBP","CHF","CAD","JPY","MAD","CNY","AUD","BRL"];
+let rates={EUR:1},rateDate="";
+let history=JSON.parse(localStorage.getItem("ceHistory")||"[]");
+let favorites=JSON.parse(localStorage.getItem("ceFavorites")||"[]");
+let currentResult=null;
+
+const category=document.getElementById("category");
+Object.keys(units).concat(["Température","Devises"]).forEach(x=>category.add(new Option(x,x)));
+category.value="Longueur";
+
+function updateUnits(){
+ let c=category.value;
+ let list=c==="Température"?["Celsius (°C)","Fahrenheit (°F)","Kelvin (K)"]:c==="Devises"?currencies:Object.keys(units[c]);
+ ["from","to"].forEach(id=>{
+  let s=document.getElementById(id);s.innerHTML="";
+  list.forEach(u=>s.add(new Option(u,u)));
+ });
+ document.getElementById("to").selectedIndex=Math.min(1,list.length-1);
+ document.getElementById("rateInfo").textContent="";
+ calculate();
 }
-function setCategory(name){
-category=name;renderCategories();
-let names=Object.keys(data[name].units);
-$("from").innerHTML=names.map((n,i)=>`<option value="${n}">${n}</option>`).join("");
-$("to").innerHTML=names.map((n,i)=>`<option value="${n}" ${i===1?'selected':''}>${n}</option>`).join("");
-convert();
+function convertTemp(v,a,b){
+ let c=a.includes("C")?v:a.includes("F")?(v-32)*5/9:v-273.15;
+ return b.includes("C")?c:b.includes("F")?c*9/5+32:c+273.15;
 }
-function calculateTemp(v,a,b){
-let c=a.includes("C")?v:a.includes("F")?(v-32)*5/9:v-273.15;
-return b.includes("C")?c:b.includes("F")?c*9/5+32:c+273.15;
+function calculate(){
+ let c=category.value,v=Number(document.getElementById("amount").value);
+ let a=document.getElementById("from").value,b=document.getElementById("to").value;
+ if(!a||!b||!Number.isFinite(v)){document.getElementById("result").textContent="—";return}
+ let r;
+ if(c==="Température")r=convertTemp(v,a,b);
+ else if(c==="Devises"){
+  if(rates[a]&&rates[b])r=v/rates[a]*rates[b];
+  else r=null;
+ }else r=v*units[c][a]/units[c][b];
+ let output=document.getElementById("result");
+ output.textContent=r===null?"Chargement des taux…":format(r)+" "+b;
+ document.getElementById("resultDetail").textContent=r===null?"Connecte-toi à Internet pour obtenir les taux.":format(v)+" "+a+" = "+format(r)+" "+b;
+ currentResult=r===null?null:{category:c,value:v,from:a,to:b,result:r};
+ if(c==="Devises"&&(!rates[a]||!rates[b]))loadRates();
 }
-function convert(){
-let v=parseFloat($("value").value),a=$("from").value,b=$("to").value;
-if(!Number.isFinite(v)){ $("result").textContent="Entre une valeur";return;}
-let r=category==="Température"?calculateTemp(v,a,b):v*data[category].units[a]/data[category].units[b];
-let formatted=Number(r.toPrecision(10)).toLocaleString("fr-FR");
-$("result").textContent=formatted+" "+b;
+function format(n){return Number(n).toLocaleString("fr-FR",{maximumFractionDigits:8})}
+function swapUnits(){
+ let a=document.getElementById("from"),b=document.getElementById("to"),x=a.value;
+ a.value=b.value;b.value=x;calculate();
 }
-function swap(){
-let a=$("from").value;$("from").value=$("to").value;$("to").value=a;convert();
+async function loadRates(){
+ if(category.value!=="Devises")return;
+ document.getElementById("rateInfo").textContent="Récupération des taux de change…";
+ try{
+  let res=await fetch("https://open.er-api.com/v6/latest/EUR");
+  let data=await res.json();
+  if(data.result!=="success")throw Error();
+  rates=data.rates;rateDate=data.time_last_update_utc||"";
+  document.getElementById("rateInfo").textContent="Taux indicatifs • "+rateDate;
+  calculate();
+ }catch(e){
+  document.getElementById("rateInfo").textContent="Impossible de charger les taux. Vérifie ta connexion.";
+ }
 }
-function addHistory(){
-let v=$("value").value;
-if(v==="")return;
-let entry=v+" "+$("from").value+" → "+$("result").textContent;
-if(history[0]!==entry){history.unshift(entry);history=history.slice(0,8);}
-$("history").innerHTML=history.map(x=>`<p>${x}</p>`).join("");
+function saveData(){localStorage.setItem("ceHistory",JSON.stringify(history));localStorage.setItem("ceFavorites",JSON.stringify(favorites))}
+function saveConversion(){
+ if(!currentResult)return;
+ favorites.unshift(currentResult);favorites=favorites.slice(0,30);saveData();renderFavorites();
+ alert("Ajouté aux favoris !");
 }
-function clearHistory(){history=[];$("history").innerHTML="<p>Tes conversions apparaîtront ici.</p>";}
-function toggleTheme(){
-document.body.classList.toggle("dark");
-$("theme").textContent=document.body.classList.contains("dark")?"☀️":"🌙";
+function addCurrentHistory(){
+ if(!currentResult)return;
+ history.unshift(currentResult);history=history.slice(0,50);saveData();renderHistory();renderHome();
+ alert("Ajouté à l'historique !");
 }
-$("value").addEventListener("input",convert);
-$("from").addEventListener("change",convert);
-$("to").addEventListener("change",convert);
-$("value").addEventListener("change",addHistory);
-$("from").addEventListener("change",addHistory);
-$("to").addEventListener("change",addHistory);
-renderCategories();
-setCategory("Longueur");
+function itemHTML(x){return `<div class="list-item"><div><b>${format(x.value)} ${x.from} → ${format(x.result)} ${x.to}</b><div class="muted">${x.category}</div></div><span class="pill">${format(x.result)}</span></div>`}
+function renderHistory(){
+ document.getElementById("historyList").innerHTML=history.length?history.map(itemHTML).join(""):'<div class="empty">Aucune conversion pour le moment.</div>';
+}
+function renderFavorites(){
+ document.getElementById("favoriteList").innerHTML=favorites.length?favorites.map(itemHTML).join(""):'<div class="empty">Aucun favori enregistré.</div>';
+}
+function renderHome(){
+ document.getElementById("homeHistory").innerHTML=history.length?history.slice(0,3).map(itemHTML).join(""):'<div class="empty">Tes conversions apparaîtront ici.</div>';
+}
+function clearHistory(){if(confirm("Effacer tout l'historique ?")){history=[];saveData();renderHistory();renderHome()}}
+function openConverter(c){showPage("convert");category.value=c;updateUnits()}
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.page===id));
+ if(id==="history")renderHistory();
+ if(id==="favorites")renderFavorites();
+ window.scrollTo(0,0);
+}
+function toggleTheme(force){
+ let enabled=typeof force==="boolean"?force:!document.body.classList.contains("dark");
+ document.body.classList.toggle("dark",enabled);
+ document.getElementById("darkToggle").checked=enabled;
+ localStorage.setItem("ceDark",enabled?"1":"0");
+}
+let expression="";
+function calcAdd(x){expression+=x;document.getElementById("calcDisplay").value=expression||"0"}
+function calcClear(){expression="";document.getElementById("calcDisplay").value="0"}
+function calcBack(){expression=expression.slice(0,-1);document.getElementById("calcDisplay").value=expression||"0"}
+function calcResult(){
+ try{
+  if(!/^[0-9+\-*/(). ]+$/.test(expression))throw Error();
+  let result=Function('"use strict";return ('+expression+')')();
+  if(!Number.isFinite(result))throw Error();
+  expression=String(Number(result.toFixed(10)));
+  document.getElementById("calcDisplay").value=expression;
+ }catch(e){document.getElementById("calcDisplay").value="Erreur";expression=""}
+}
+if(localStorage.getItem("ceDark")==="1")toggleTheme(true);
+updateUnits();renderHistory();renderFavorites();renderHome();
 </script>
 </body>
 </html>
